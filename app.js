@@ -174,14 +174,16 @@ function render() {
   const list = section === "blocks" ? BLOCKS : BASICS;
   const item = id && list.find(l => l.id === id);
   Play.stop();
-  main.classList.toggle("wide", section === "play");
+  Sim.stop();
+  main.classList.toggle("wide", section === "play" || section === "simulator");
   if (section === "play") Play.mount(main, id);
+  else if (section === "simulator") Sim.mount(main);
   else if (section === "slides" && DECKS[id]) Slides.mount(main, id);
   else if (item) main.innerHTML = lesson(item, path, section, item.color);
   else main.innerHTML = (pages[section] || pages.home)();
-  document.title = (section === "play" ? "Playground · " : item ? item.name + " · " : "") + "Scratch Coding Lessons";
+  document.title = (section === "play" ? "Playground · " : section === "simulator" ? "FLL Simulator · " : item ? item.name + " · " : "") + "Scratch Coding Lessons";
   document.querySelectorAll("#nav a").forEach(a =>
-    a.classList.toggle("active", a.hash === "#/" + (section === "slides" ? "blocks" : pages[section] || section === "play" ? section : "home")));
+    a.classList.toggle("active", a.hash === "#/" + (section === "slides" ? "blocks" : pages[section] || section === "play" || section === "simulator" ? section : "home")));
   if (section === "coordinates") stage();
 }
 

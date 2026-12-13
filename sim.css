@@ -1,0 +1,12 @@
+#field{display:block;width:100%;height:auto;border:8px solid #333;border-radius:10px;touch-action:none;cursor:grab}
+.file{display:inline-block;cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-size:14px}
+.file input{position:absolute;opacity:0;width:1px;height:1px}
+.file:focus-within{outline:3px solid var(--brand)}
+#fast[aria-pressed=true]{border-color:var(--brand);color:var(--brand);font-weight:800}
+#sim-info{font-weight:800;margin:6px 0}#sim-msg{min-height:1.6em;margin:0;color:var(--brand)}#sim-msg.bad{color:#e0393e}
+.sim-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;align-items:start}
+#sim-code{display:block;width:100%;margin:10px 0;font:14px/1.5 ui-monospace,Menlo,monospace;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px}
+#sim pre{font-size:13px;overflow:auto}
+.missions{list-style:none;padding:0}.missions li{padding:6px 0}.missions li::before{content:"⬜ "}.missions li.done{color:#0a9e74;font-weight:800}.missions li.done::before{content:"✅ "}
+#sim label:not(.file){display:block;margin:6px 0}
+#sim select,#sim input[type=number]{font:inherit;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:4px 8px}

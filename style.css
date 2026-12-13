@@ -87,8 +87,9 @@ footer p{margin:4px}.small{font-size:13px}
 .photo{display:block;width:100%;height:auto;border-radius:20px;border:1px solid var(--line)}
 .lesson .btn{overflow-wrap:anywhere}
 .brand,#nav a{white-space:nowrap}
-@media (max-width:1140px){
+@media (max-width:1180px){
   #menu{display:block}
   #nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--card);padding:12px;border-bottom:1px solid var(--line)}
   #nav.open{display:flex}
 }
+@media (min-width:1181px){#nav{gap:0}#nav a{padding:6px 9px;font-size:15px}}

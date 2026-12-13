@@ -1,0 +1,24 @@
+.frame{background:var(--card);border:1px solid var(--line);border-top:12px solid var(--c);border-radius:24px;min-height:540px;display:grid;box-shadow:0 20px 40px #0002}
+.slide{padding:36px 40px;animation:in .3s ease}.slide[hidden]{display:none}
+@keyframes in{from{opacity:0;transform:translateX(24px)}}
+@media (prefers-reduced-motion:reduce){.slide{animation:none}}
+.slide h2{font-size:clamp(1.6rem,4vw,2.4rem);margin-bottom:24px}
+.slide-body{display:grid;grid-template-columns:1.2fr 1fr;gap:32px;align-items:center}
+.slide ul{list-style:none;padding:0;margin:0;display:grid;gap:18px}
+.slide li{border-left:5px solid var(--c);padding-left:14px}
+.slide li p{margin:4px 0 0}
+.slide code{display:inline-block;font:800 15px/1.4 ui-rounded,system-ui,sans-serif;background:color-mix(in srgb,var(--c) 25%,transparent);padding:3px 12px;border-radius:8px}
+.slide .tip{color:var(--soft);font-size:15px}
+.slide figure{margin:0;background:#f9f9f9;border-radius:18px;padding:20px;display:grid;place-items:center}
+.slide figure img{width:100%;max-height:340px;object-fit:contain}
+.cover{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;height:100%;min-height:440px;border-radius:18px;background:linear-gradient(135deg,#4a2a99,#2b4f9e);color:#fff;padding:24px}
+.cover h1{margin:12px 0;border-bottom:8px solid var(--c);padding-bottom:8px}.cover p{margin:4px;font-size:1.2rem}
+.controls{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:16px}
+.controls>button{font:inherit;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:8px 18px;cursor:pointer}
+.controls>button:disabled{opacity:.35;cursor:default}
+.dots{display:flex;gap:6px;flex-wrap:wrap}
+.dots button{width:12px;height:12px;border-radius:50%;border:0;padding:0;background:var(--line);cursor:pointer}
+.dots button[aria-current=true]{background:var(--c);transform:scale(1.35)}
+#deck:fullscreen{background:var(--bg);padding:24px;overflow:auto;display:flex;flex-direction:column}
+#deck:fullscreen .frame{flex:1}#deck:fullscreen .back{display:none}
+@media (max-width:760px){.slide{padding:22px}.slide-body{grid-template-columns:1fr}.slide figure{order:-1}}

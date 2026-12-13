@@ -1,0 +1,32 @@
+// One challenge per lesson. `goal(s)` returns true when the player has done it.
+// s.used(op) = how many times a block has run; s.sprite, s.x, s.y, s.score describe the stage.
+const CHALLENGES = {
+  sprites: { title: "Draw a brand new sprite", task: "Open “Draw a sprite”, draw your own character, press “Use my drawing”, then make it move.",
+    goal: s => s.sprite === "drawing" && s.used("move") },
+  backdrops: { title: "Scene change", task: "Make your story travel: switch the backdrop at least 2 times in one run.",
+    goal: s => s.used("backdrop") >= 2 },
+  backpacks: { title: "Pack it up", task: "Build a script, press “Save to backpack”, clear the workspace, then “Unpack” and run it.",
+    goal: s => s.unpacked && s.total >= 2 },
+  costumes: { title: "Make it walk", task: "Use “next costume”, “move” and “repeat” to make your sprite walk. Switch costume at least 6 times.",
+    goal: s => s.used("costume") >= 6 && s.used("move") >= 6 },
+  extensions: { title: "Pen artist", task: "Use the Pen blocks to draw a square. Hint: repeat 4 times, move, then turn 90.",
+    goal: s => s.penSides >= 4 && s.used("turnR") + s.used("turnL") >= 4 },
+  coordinates: { title: "Hit the target", task: "Send your sprite to the star at x: 150, y: 100 using a Motion block.",
+    target: { x: 150, y: 100 }, goal: s => Math.abs(s.x - 150) <= 10 && Math.abs(s.y - 100) <= 10 },
+  motion: { title: "Grab the apple", task: "The apple is at x: 120, y: -80. Get your sprite to it.",
+    apple: { x: 120, y: -80 }, goal: s => s.touchingApple && s.total > 0 },
+  looks: { title: "Magic trick", task: "Make your sprite say something, hide, then show again in a new color.",
+    goal: s => s.used("say") && s.used("hide") && s.used("show") && s.used("color") },
+  sound: { title: "Write a tune", task: "Play a song with at least 5 notes.",
+    goal: s => s.used("note") >= 5 },
+  events: { title: "Three ways to start", task: "Make something happen with the green flag, the space key AND clicking the sprite.",
+    goal: s => s.hats.has("flag") && s.hats.has("space") && s.hats.has("click") },
+  control: { title: "Do it again", task: "Use one “repeat” block to move 10 times without stacking 10 move blocks.",
+    goal: s => s.used("repeat") && s.used("move") >= 10 && s.written("move") <= 3 },
+  sensing: { title: "Edge detective", task: "Use “forever” and “if touching edge” so your sprite says something when it reaches the edge.",
+    goal: s => s.edgeSay },
+  operators: { title: "Math wizard", task: "Make your sprite work out 25 × 4 and say the answer.",
+    goal: s => s.said.includes("100") && s.used("math") },
+  variables: { title: "Build your own block", task: "Define “my block” so it adds to the score, then use it until the score reaches 10.",
+    goal: s => s.used("call") && s.used("change") && s.score >= 10 }
+};

@@ -83,3 +83,12 @@ footer p{margin:4px}.small{font-size:13px}
 #signin{max-width:340px;text-align:center}
 #gbutton{display:flex;justify-content:center;min-height:44px;color-scheme:light}
 @media (max-width:620px){.top{gap:6px;padding:10px}.brand{font-size:14px}.logo{display:none}}
+
+.photo{display:block;width:100%;height:auto;border-radius:20px;border:1px solid var(--line)}
+.lesson .btn{overflow-wrap:anywhere}
+.brand,#nav a{white-space:nowrap}
+@media (max-width:1140px){
+  #menu{display:block}
+  #nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--card);padding:12px;border-bottom:1px solid var(--line)}
+  #nav.open{display:flex}
+}

@@ -123,6 +123,35 @@ const pages = {
       ${challenge("coordinates")}
       ${finish("coordinates")}
     </article>`,
+  contacts: () => `
+    <article class="lesson">
+      ${hero("Contact us", "We offer tutoring for FIRST LEGO League (FLL) robotics and for Scratch coding.", "#4C97FF")}
+      <div class="split">
+        <div class="panel"><h3>🤖 FLL tutoring</h3><p>Learn the robot game, build a robot and code it to get ready for competition.</p></div>
+        <div class="panel"><h3>🐱 Scratch tutoring</h3><p>Learn block coding and make your own games, movies and animations.</p></div>
+      </div>
+      <div class="panel row">
+        <div><h3>Get in touch</h3><p>Email or call us to ask about lessons.</p></div>
+        <div>
+          <a class="btn" href="mailto:raj.ishaan.12@gmail.com">✉️ raj.ishaan.12@gmail.com</a>
+          <a class="btn ghost" href="tel:+15128049518">📞 512-804-9518</a>
+        </div>
+      </div>
+      <h2>Our robotics class</h2>
+      <img class="photo" src="images/fll-class.jpg" alt="A group of students sitting around a FIRST LEGO League competition mat during a lesson">
+      <h2>What you'll learn</h2>
+      <p>Each lesson takes about 2 sessions.</p>
+      <div class="split">${[
+        ["Lesson 1", ["How the FLL robot game works", "Simple designs and small building exercises"]],
+        ["Lesson 2", ["Robot basics", "Parts of the robot: wheelbase, wheels, frame", "Turning degrees", "Building a simple robot with instructions"]],
+        ["Lesson 3", ["The robot's electrical components", "The type of code used", "Finish building a robot with instructions"]],
+        ["Lesson 4", ["Logging into the coding platform", "Simple code", "What can affect the robot", "Different ways of turning"]],
+        ["Lesson 5", ["Efficient coding with My Blocks", "Turning and going straight", "Fun examples to prepare for the FLL competition"]]
+      ].map(([t, items]) => `<div class="panel"><h3>${t}</h3><ul>${items.map(x => `<li>${x}</li>`).join("")}</ul></div>`).join("")}</div>
+      <h2>Class overview slide</h2>
+      <a href="images/robotics-overview.png" target="_blank" rel="noopener"><img class="photo" src="images/robotics-overview.png" alt="Overview of Robotics Class slide listing five lessons, with pictures of the competition mat, a robot and example code"></a>
+      <p class="small">FIRST LEGO League is a program of FIRST and the LEGO Group. This tutoring is independent of both.</p>
+    </article>`,
   club: () => `
     <article class="lesson">
       ${hero("Scratch Coding Club", "A club where you learn Scratch. We teach all elements of it and offer one-on-one lessons. We run clubs on holidays too.", "#4C97FF")}
